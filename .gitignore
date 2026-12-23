@@ -1,0 +1,7 @@
+.venv/
+build/
+dist/
+AppDir/
+appimagetool
+*.AppImage
+__pycache__/
