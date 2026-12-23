@@ -10,8 +10,8 @@ plugins {
 // arriva da variabili d'ambiente (CI: secret GitHub; locale: percorso sul PC).
 val keystorePath = System.getenv("DAPX_KEYSTORE") ?: ""
 val keystorePass = System.getenv("DAPX_KEYSTORE_PASSWORD") ?: ""
-val keyAlias = System.getenv("DAPX_KEY_ALIAS") ?: "daprod"
-val keyPass = System.getenv("DAPX_KEY_PASSWORD") ?: keystorePass
+val dapxKeyAlias = System.getenv("DAPX_KEY_ALIAS") ?: "daprod"
+val dapxKeyPass = System.getenv("DAPX_KEY_PASSWORD") ?: keystorePass
 val hasSigning = keystorePath.isNotEmpty() && File(keystorePath).exists()
 
 android {
@@ -30,8 +30,8 @@ android {
         if (hasSigning) create("daprod") {
             storeFile = File(keystorePath)
             storePassword = keystorePass
-            this.keyAlias = keyAlias
-            keyPassword = keyPass
+            keyAlias = dapxKeyAlias
+            keyPassword = dapxKeyPass
         }
     }
     buildTypes {
