@@ -5,3 +5,12 @@ AppDir/
 appimagetool
 *.AppImage
 __pycache__/
+android/.gradle/
+android/app/build/
+android/build/
+android/app/libs/neutts.aar
+android/.neutts-upstream/
+android/local.properties
+*.keystore
+*.jks
+*.idsig

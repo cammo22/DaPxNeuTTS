@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22)
+project(dapxneutts CXX)
+find_package(neutts REQUIRED CONFIG)
+add_library(dapxneutts SHARED bridge.cpp)
+target_link_libraries(dapxneutts neutts::neutts log)
